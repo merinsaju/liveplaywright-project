@@ -1,0 +1,31 @@
+{
+    "validlogin" :{
+    "usernamevalue":"merintest19023",
+    "passwordvalue":"merin120934",
+    "message3":"Product added.",
+    "name":"merin",
+    "country":"india",
+    "city":"kochi",
+    "card":"1234",
+    "month":"may",
+    "year":"2026"
+    },
+
+    "invalidusername":{
+    "usernamevalue":"test19023",
+    "passwordvalue":"merin120934",
+    "message1":"User does not exist."
+    },
+
+    "invalidpassword":{
+    "usernamevalue":"merintest19023",
+    "passwordvalue":"120934",
+    "message1":"Wrong password."
+    },
+
+    "invalidlogin":{
+    "usernamevalue":"19023",
+    "passwordvalue":"120934",
+    "message1":"User does not exist."
+    }
+}

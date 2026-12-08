@@ -7,7 +7,7 @@ export class Loginpage
         this.login=page.locator('#login2')
         this.username=page.locator("#loginusername")
         this.password=page.locator("#loginpassword")
-        this.loginbutton=page.locator('//button[@class="btn btn-primary" and text()="Log in"]')
+        this.loginbutton=page.locator('#logInModal button:has-text("Log in")')
 
     }
 

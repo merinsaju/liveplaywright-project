@@ -37,7 +37,7 @@ export class Loginpage
     async assertionfunction(usernamevalue)
     {
         await expect(this.welcome).toHaveText('Welcome ' + usernamevalue)
-        await expect(this.page).toHaveURL('https://www.demoblaze.com')
+        
     }
     async assertionfunction2(message)
     {

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import { Loginpagelogout } from '../pages/logout'
 import data from '../util/login.json' with {type:'json'}
-test('login with valid username and password',async({page})=>{
+test('logout ',async({page})=>{
     
      const usernamevalue=data.validlogin.usernamevalue
         const passwordvalue=data.validlogin.passwordvalue

@@ -8,7 +8,7 @@ export class Loginpage1
         this.username=page.locator("#loginusername")
         this.password=page.locator("#loginpassword")
         this.loginbutton=page.locator('//button[@onclick="logIn()"]')
-        
+        this.welcome=page.locator('#nameofuser')
         this.phone=page.locator('//a[text()="Phones"]')
         this.samsung=page.locator('//a[text()="Samsung galaxy s6"]')
         this.product=page.locator('//a[contains(.,"vaio i7")]')
@@ -24,6 +24,7 @@ export class Loginpage1
         this.month=page.locator('#month')
         this.year=page.locator('#year')
         this.purchase=page.locator('//button[text()="Purchase"]')
+        this.message=''
     }
 
     async navigatetoURL()
@@ -55,13 +56,17 @@ async selectMonitors()
     await this.apple.click()
 }
 
-async addtocart(message2)
+async addtocart()
 {
-    this.page.once('dialog', async dialog => {
-        expect(dialog.message()).toBe(message2)
-        await dialog.accept()
-    })
+    const dialogPromise = this.page.waitForEvent('dialog')
     await this.addtocartbutton.click()
+    const dialog = await dialogPromise
+    this.message = dialog.message()
+    await dialog.accept()
+}
+async assertionfunction(message2)
+{
+    expect(this.message).toBe(message2)
 }
 async purchaseProduct(name1, country1, city1, card1, month1, year1)
 {

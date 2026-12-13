@@ -7,7 +7,7 @@ test('login with valid username and password',async({page})=>{
         const login=new Loginpage(page)
         await login.navigatetoURL()
         await login.logindata(usernamevalue,passwordvalue)
-        await login.assertionfunction()
+        await login.assertionfunction(usernamevalue)
 })
 test('login with invalid username and validpassword',async({page})=>{
      const usernamevalue=data.invalidusername.usernamevalue
@@ -16,6 +16,7 @@ test('login with invalid username and validpassword',async({page})=>{
         const login=new Loginpage(page)
         await login.navigatetoURL()
         await login.logindata(usernamevalue,passwordvalue,message)
+        await login.assertionfunction2(message)
 
 })
 test('login with valid username and invalidpassword',async({page})=>{
@@ -25,6 +26,7 @@ test('login with valid username and invalidpassword',async({page})=>{
         const login=new Loginpage(page)
         await login.navigatetoURL()
         await login.logindata(usernamevalue,passwordvalue,message)
+        await login.assertionfunction3(message)
 })
 test('login with invalid username and invalidpassword',async({page})=>{
     const usernamevalue=data.invalidlogin.usernamevalue
@@ -33,5 +35,6 @@ test('login with invalid username and invalidpassword',async({page})=>{
         const login=new Loginpage(page)
         await login.navigatetoURL()
         await login.logindata(usernamevalue,passwordvalue,message)
+        await login.assertionfunction4(message)
    
 })
